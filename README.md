@@ -10,19 +10,27 @@ This repository is a [pnpm workspace](https://pnpm.io/workspaces) monorepo.
 .
 ├── apps/
 │   ├── landing/    # Marketing site (Next.js 15 + React 19)
-│   ├── web/        # Product SPA (React 19 + Vite)
-│   ├── database/   # Supabase project (CLI + migrations)
-│   └── backend/    # API server (Node + Fastify + TypeScript)
+│   └── app/        # Product app — UI + API routes + Supabase (Next.js 15)
 ├── package.json
 ├── pnpm-workspace.yaml
 └── tsconfig.base.json
 ```
 
+The product (web UI), backend (API), and database (Supabase) all live
+inside a single Next.js codebase at `apps/app`:
+
+- UI: `apps/app/src/app/`
+- API route handlers: `apps/app/src/app/api/`
+- Supabase project: `apps/app/supabase/`
+  - **Declarative schemas** (source of truth): `apps/app/supabase/schemas/`
+  - Generated migrations: `apps/app/supabase/migrations/`
+- Supabase clients: `apps/app/src/lib/supabase/`
+
 ## Requirements
 
 - Node.js >= 20
 - pnpm >= 10 (`corepack enable` or `npm i -g pnpm`)
-- Docker (for `apps/database` / Supabase local dev)
+- Docker (for local Supabase via `apps/app`)
 
 ## Getting started
 
@@ -40,8 +48,7 @@ pnpm dev
 
 ```bash
 pnpm dev:landing   # http://localhost:3000
-pnpm dev:web       # http://localhost:5173
-pnpm dev:backend   # http://localhost:4000
+pnpm dev:app       # http://localhost:3001  (UI + /api/* routes)
 pnpm db:start      # Supabase: 54321 (api), 54322 (db), 54323 (studio)
 ```
 
@@ -55,11 +62,9 @@ pnpm test
 
 ## Apps
 
-| Package         | Stack                       | Default port |
-| --------------- | --------------------------- | ------------ |
-| `@app/landing`  | Next.js 15, React 19, TS    | 3000         |
-| `@app/web`      | React 19, Vite, TS          | 5173         |
-| `@app/backend`  | Node 20, Fastify 5, TS      | 4000         |
-| `@app/database` | Supabase CLI (Postgres 15)  | 54321/54322/54323 |
+| Package        | Stack                                                  | Default port |
+| -------------- | ------------------------------------------------------ | ------------ |
+| `@app/landing` | Next.js 15, React 19, TS                               | 3000         |
+| `@app/app`     | Next.js 15 (UI + Route Handlers) + Supabase (Postgres) | 3001 / 5432x |
 
-See each app's `README` (where present) and `package.json` for details.
+See each app's `README` for details.

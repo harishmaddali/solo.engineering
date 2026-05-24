@@ -13,6 +13,14 @@ port = 54322
 shadow_port = 54320
 major_version = 15
 
+# Declarative schema: source of truth lives under supabase/schemas/.
+# `supabase db diff` reads these files and produces migrations under
+# supabase/migrations/ to bring the database in line.
+[db.migrations]
+schema_paths = [
+  "./schemas/*.sql",
+]
+
 [db.pooler]
 enabled = false
 port = 54329
@@ -35,8 +43,8 @@ file_size_limit = "50MiB"
 
 [auth]
 enabled = true
-site_url = "http://127.0.0.1:3000"
-additional_redirect_urls = ["https://127.0.0.1:3000"]
+site_url = "http://127.0.0.1:3001"
+additional_redirect_urls = ["https://127.0.0.1:3001"]
 jwt_expiry = 3600
 enable_signup = true
 

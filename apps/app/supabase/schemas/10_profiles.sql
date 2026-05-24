@@ -1,9 +1,7 @@
--- Initial schema.
--- Generated as the bootstrap migration for the monorepo.
+-- Declarative schema: public.profiles
+-- The CLI computes the migration needed to make the database match this file.
 
-create extension if not exists "uuid-ossp";
-
-create table if not exists public.profiles (
+create table public.profiles (
   id uuid primary key default uuid_generate_v4(),
   username text unique not null,
   created_at timestamptz not null default now()

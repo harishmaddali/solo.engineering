@@ -13,11 +13,14 @@
     "test": "pnpm -r run test",
     "clean": "pnpm -r exec rm -rf node_modules dist .next .turbo",
     "dev:landing": "pnpm --filter @app/landing dev",
-    "dev:web": "pnpm --filter @app/web dev",
-    "dev:backend": "pnpm --filter @app/backend dev",
-    "db:start": "pnpm --filter @app/database start",
-    "db:stop": "pnpm --filter @app/database stop",
-    "db:reset": "pnpm --filter @app/database reset"
+    "dev:app": "pnpm --filter @app/app dev",
+    "db:start": "pnpm --filter @app/app db:start",
+    "db:stop": "pnpm --filter @app/app db:stop",
+    "db:reset": "pnpm --filter @app/app db:reset",
+    "db:status": "pnpm --filter @app/app db:status",
+    "db:diff": "pnpm --filter @app/app db:diff",
+    "db:lint": "pnpm --filter @app/app db:lint",
+    "db:gen:types": "pnpm --filter @app/app db:gen:types"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
